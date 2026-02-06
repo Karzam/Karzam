@@ -1,0 +1,10 @@
+# Tesla monitor data
+tesla_seen_listings.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment
+.env
