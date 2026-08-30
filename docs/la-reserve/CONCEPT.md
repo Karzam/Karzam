@@ -1,78 +1,85 @@
 # La Réserve — document de conception
 
-> **Version 0.2 — brouillon de travail.**
-> Tous les chiffres sont provisoires. Ils sont posés pour être testés par le
-> simulateur d'agents, pas pour être implémentés tels quels. Aucune interface
-> ne doit être écrite avant que le simulateur ait validé leur ordre de grandeur.
+> **Version 0.3 — brouillon de travail.**
+> Les chiffres sont provisoires, posés pour être testés par le simulateur.
 >
-> *Changements depuis la 0.1 : le territoire remplace les objets comme dépense
-> principale ; la Réserve devient continue ; les mouvements sont publics et
-> nominatifs en direct ; plus aucun horaire contraint sauf le vote.*
+> *Changements depuis la 0.2 : suppression des Fissures et de l'expansion
+> territoriale. Une parcelle unique par joueur, des objets qui achètent de la
+> visibilité, un vote quotidien. La population devient elle-même une charge.*
 
 ---
 
 ## 1. Pitch
 
-Un monde partagé, une seule ressource commune, une carte à occuper.
+Une carte, une parcelle par personne, une réserve commune qui s'écoule.
 
-Chaque case de territoire que tu t'appropries pour te distinguer des autres
-prélève sur la réserve qui fait vivre tout le monde — d'abord à l'achat, puis
-en continu, tant que tu la possèdes. Si la réserve s'épuise, le monde s'effondre
-et chacun repart de zéro.
+Ta parcelle est une vitrine publique. Tout ce que tu y poses te rend visible
+parmi des milliers d'autres — et draine la réserve qui fait vivre tout le monde,
+en continu, tant que tu le possèdes. Quand la réserve atteint zéro, le monde
+s'effondre et chacun repart de zéro.
 
-Le score collectif est **l'âge du monde**. Le record à battre est celui des
-mondes précédents.
-
----
-
-## 2. Invariants
-
-Règles de conception qui ne doivent jamais être cassées.
-
-1. **La tentation n'est jamais étiquetée comme mauvaise.** Il n'existe aucun
-   bouton « trahir ». Il n'existe qu'une carte à conquérir et une jauge qui
-   descend.
-2. **Tout est public et nominatif, en direct — mais le système n'éditorialise
-   jamais.** Il énonce des faits chiffrés. Il ne qualifie personne, n'affiche
-   aucun jugement, et ne propose aucun mécanisme dirigé contre un individu.
-3. **Rien ne cible jamais un joueur nommément.** Les mesures collectives
-   désignent des catégories définies par un seuil chiffré, jamais des pseudos.
-   Sans cette règle, le projet devient une machine à harceler.
-4. **Deux héritages mutuellement exclusifs** : ton territoire (sauvé uniquement
-   par le Bunker) ou ta réputation. Jamais les deux.
-5. **Le monde doit pouvoir mourir.** Un effondrement impossible tue la tension ;
-   un effondrement systématique tue le jeu.
-6. **Aucun argent réel**, à aucun moment, sous aucune forme.
-7. **Aucun asset dessiné à la main.** Toute distinction visuelle est
-   procédurale.
-8. **Aucun horaire contraint**, sauf la clôture du vote. On joue quand on veut.
+Le score collectif est **l'âge du monde**. Le record est celui des mondes passés.
 
 ---
 
-## 3. Le temps
+## 2. Le contrat : quatre nombres, trois verbes
 
-Il n'y a **pas de résolution nocturne**, pas de fenêtre d'achat, pas d'heure de
-distribution. Tout coule en continu : le revenu s'accumule, la Réserve
-s'écoule, les Fissures tombent à la seconde où elles sont dues.
+Règle structurelle destinée à empêcher toute dérive. Rien ne s'ajoute au jeu
+qui ne se réduise pas à ceci.
 
-Trois seuls rendez-vous horodatés, en `Europe/Paris` :
+**Quatre nombres** — ta bourse · la Réserve · son taux d'écoulement · le compte
+à rebours avant l'effondrement.
 
-| Heure | Événement |
-|-------|-----------|
-| `21:00` | **Clôture du vote**, quand un vote est ouvert (voir §11) |
-| `09:00` | **Publication du bulletin** sur les réseaux (voir §15) |
-| — | Le **Journal des 24 heures** est glissant, jamais figé |
+**Trois verbes** — acheter · donner · voter.
+
+Toute idée nouvelle doit s'exprimer comme une modification de l'un des quatre
+nombres. Sinon elle est refusée.
 
 ---
 
-## 4. La Réserve
+## 3. Invariants
 
-Ressource unique, partagée, affichée en permanence et en direct.
+1. **La tentation n'est jamais étiquetée comme mauvaise.** Aucun bouton
+   « trahir ». Une boutique, une carte, une jauge.
+2. **Tout est public et nominatif en direct, mais le système n'éditorialise
+   jamais.** Il énonce des faits chiffrés, ne qualifie personne, n'affiche aucun
+   classement de la honte, ne propose aucun mécanisme dirigé contre un individu.
+3. **Rien ne cible jamais un joueur nommément.** Les mesures collectives portent
+   sur des catégories définies par un seuil chiffré.
+4. **Deux héritages mutuellement exclusifs** : tes biens (sauvés uniquement par
+   le Bunker) ou ta réputation.
+5. **Le monde doit pouvoir mourir.**
+6. **Aucun argent réel.**
+7. **Aucun asset dessiné à la main.** Toute distinction est procédurale.
+8. **Aucun horaire contraint**, sauf la clôture du vote.
+
+---
+
+## 4. La carte et la parcelle
+
+Une carte unique, partagée, une grille d'hexagones. Elle s'agrandit à mesure
+que la population arrive : **une parcelle par joueur, attribuée à l'inscription,
+définitive.** On n'en achète jamais d'autre. Il n'y a rien à conquérir.
+
+La parcelle est ton unique espace d'expression, et c'est ce qui rend les objets
+désirables : sur une carte de mille parcelles, la valeur par défaut est
+**l'invisibilité**.
+
+**La carte est l'écran principal.** Les parcelles les plus hautes, les plus
+larges et les plus lumineuses sont exactement celles qui consomment le plus.
+L'image dit tout, sans tableau ni jugement. C'est aussi le visuel publié chaque
+jour.
+
+---
+
+## 5. La Réserve
+
+Ressource unique, partagée, affichée en direct.
 
 ### Modèle continu
 
-La Réserve n'est pas un nombre mis à jour par un traitement périodique, mais une
-fonction du temps, stockée comme un triplet :
+Stockée non comme un nombre mais comme un triplet, donc comme une fonction du
+temps :
 
 ```
 (valeur_ref, instant_ref, taux)
@@ -80,204 +87,165 @@ fonction du temps, stockée comme un triplet :
 Réserve(t) = clamp( valeur_ref + taux × (t − instant_ref),  0,  capacité )
 ```
 
-Le triplet n'est réécrit qu'aux **événements réels** : achat ou abandon d'une
-case, don, entrée ou sortie d'un joueur du décompte des actifs. Entre deux
-événements, le client extrapole localement — la jauge coule sans aucun sondage
-réseau.
+Le triplet n'est réécrit qu'aux **événements réels** : achat, don, arrivée ou
+départ d'un joueur du décompte des actifs, effet de vote. Entre deux événements,
+le client extrapole localement — la jauge coule sans aucun sondage réseau.
 
 ### Le taux
 
-Soit `N` le nombre de joueurs actifs (voir §13) et `E_i` l'entretien du
-territoire du joueur `i` (voir §6) :
-
 ```
-taux (par jour) = g × N  −  c × N  −  Σ E_i
-                  └── régénération ──┘   └ entretien des territoires ┘
+taux (par jour) = R(N)  −  C(N)  −  Σ drains des objets posés
+
+R(N) = 10 × N          production : linéaire avec la population
+C(N) =  5 × N^1,1      charge : croît plus vite que la population
 ```
 
-| Paramètre | Valeur | Rôle |
-|-----------|--------|------|
-| `g` | `10` | régénération par joueur actif et par jour |
-| `c` | `6`  | consommation par joueur actif et par jour |
-| `K` | `100` | capacité de la Réserve par joueur actif |
-| — | `50 × N` | Réserve à la naissance d'un monde |
+| `N` | Production | Charge | Surplus |
+|-----|-----------|--------|---------|
+| 10 | 100 | 63 | **+37** |
+| 100 | 1 000 | 794 | **+206** |
+| 500 | 5 000 | 4 306 | **+694** |
+| 1 000 | 10 000 | 9 977 | **+23** |
+| 1 200 | 12 000 | 12 220 | **−220** |
 
-**Surplus écologique** = `(g − c) × N` = `4 × N` par jour.
-C'est le budget d'entretien que le monde absorbe sans se dégrader. Tout ce qui
-dépasse fait descendre la jauge.
+**Le monde a une population optimale.** Au-delà d'un millier d'habitants, la
+population seule suffit à le tuer, même si personne n'achète rien. La
+communauté doit s'en apercevoir, puis décider : fermer les frontières, ou voter
+des travaux pour élever la production ? C'est la matière politique principale
+du vote quotidien, et elle tombe de la formule.
+
+| Paramètre | Valeur |
+|-----------|--------|
+| Capacité | `150 × N` |
+| Réserve à la naissance d'un monde | `75 × N` |
 
 ### Le compte à rebours
 
-Quand le taux est négatif, l'instant de la prochaine Fissure est **exactement
+Quand le taux est négatif, l'instant de l'effondrement est **exactement
 calculable** :
 
 ```
-t_fissure = instant_ref + (valeur_ref / −taux)
+t_effondrement = instant_ref + (valeur_ref / −taux)
 ```
 
-Il est affiché en permanence — *« Fissure dans 14 h 22 »* — et recalculé à
-chaque événement. Chaque case achetée par quelqu'un le fait bondir en avant,
-sous les yeux de tous. C'est le principal dispositif de tension du jeu.
+Affiché en permanence — *« Effondrement dans 3 j 14 h »* — et recalculé à chaque
+événement. Chaque achat le fait bondir en avant, sous les yeux de tous.
 
-Côté technique, cela signifie **une seule tâche planifiée**, reprogrammée à
-chaque événement. Aucun sondage, aucune boucle périodique.
+Une **seule tâche planifiée** dans tout le système, reprogrammée à chaque
+événement. Aucun sondage, aucune boucle périodique.
 
 ---
 
-## 5. Le joueur
+## 6. Le joueur
 
-**Revenu.** `10 éclats` par jour, accumulés **en continu**, sans condition et
-sans action. Le revenu ne coûte rien à la Réserve : exister n'est pas une faute.
+**Revenu** — `10 éclats` par jour, accumulés en continu, sans condition et sans
+action. Le revenu ne coûte rien à la Réserve : exister n'est pas une faute.
 
-**Bourse.** Les éclats non dépensés s'accumulent sans limite ni décote en v1.
-*(Question ouverte — voir §18.)*
+**Bourse** — s'accumule sans limite ni décote en v1. *(Question ouverte, §12.)*
 
-**Territoire.** L'ensemble des cases possédées dans le monde courant. **Perdu à
-l'effondrement**, sauf Bunker.
+**Parcelle et objets** — perdus à l'effondrement, sauf Bunker.
 
 **Deux compteurs permanents**, publics, cumulés sur tous les mondes traversés :
-
-- `rendu` — total des éclats versés à la Réserve et des cases abandonnées
-- `prélevé` — total des ponctions et des entretiens causés par ton territoire
-
-Ils survivent à tout et déterminent ton titre affiché : **Pilier**,
-**Habitant**, **Prodigue**, **Déserteur**.
+`rendu` (éclats versés, objets retirés) et `prélevé` (drain total causé). Ils
+survivent à tout et déterminent le titre affiché : **Pilier**, **Habitant**,
+**Prodigue**, **Déserteur**.
 
 ---
 
-## 6. Le territoire
+## 7. La boutique
 
-### La carte
+Ouverte en permanence, sans horaire ni stock. On achète quand on veut.
 
-Une grille d'hexagones, unique et partagée. Sa taille est de `8 × N` cases,
-recalculée à mesure que la population évolue — la carte grandit avec le monde,
-mais moins vite que l'appétit qu'il contient.
+Chaque objet a deux caractéristiques et deux seulement : une **présence** — ce
+qu'il ajoute à ta visibilité sur la carte — et un **drain**, prélevé sur la
+Réserve en continu tant que l'objet est posé.
 
-Chaque joueur a une couleur. La carte est l'écran principal, et elle raconte
-tout d'un coup d'œil.
+| Objet | Prix | Présence | Drain / jour | Drain ÷ présence |
+|-------|------|----------|--------------|------------------|
+| Balise | 25 | 1 | 0,6 | 0,60 |
+| Fanion | 90 | 3 | 2,5 | 0,83 |
+| Tour | 300 | 8 | 9 | 1,13 |
+| Phare | 800 | 20 | 28 | 1,40 |
 
-### Acquérir
-
-On achète une case **adjacente** à son territoire. Une case isolée peut être
-prise pour fonder une colonie, à surcoût. Deux prétendants sur la même case :
-le premier arrivé l'emporte.
-
-Pour la `n`-ième case d'un joueur :
-
-| | Formule | n=1 | n=5 | n=10 | n=30 | n=50 |
-|---|---|---|---|---|---|---|
-| **Prix** (éclats) | `3 × n` | 3 | 15 | 30 | 90 | 150 |
-| **Ponction** (Réserve, immédiate) | `2 × n^1.5` | 2 | 22 | 63 | 329 | 707 |
-
-### Entretenir
-
-Chaque case possédée prélève sur la Réserve **en continu**, tant qu'elle est
-possédée. Pour un joueur détenant `n` cases :
-
-```
-E(n) = 0,5 × n^1,3   points de Réserve par jour
-```
-
-| n | 1 | 5 | 10 | 30 | 50 |
-|---|---|---|---|---|---|
-| **Entretien / jour** | 0,5 | 4,1 | 10 | 41 | 81 |
-
-**C'est le mécanisme central du jeu.** Un joueur avide n'est pas un incident
-ponctuel, c'est une fuite permanente. Le taux d'écoulement de la Réserve *est*
-la somme de l'avidité de tout le monde, en direct.
+**Le drain croît plus vite que la présence.** Se faire remarquer un peu coûte
+peu au monde ; se faire remarquer beaucoup lui coûte démesurément. Rien n'est
+interdit, tout est facturé au collectif.
 
 ### Le point de calibrage
 
-À `N = 100`, le budget écologique est de `400`/jour.
-Si chaque joueur possède **5 cases**, l'entretien total vaut `100 × 4,1 = 410`.
+À `N = 100`, le surplus est de `206`/jour, soit **environ 2 points de drain par
+habitant** — un Fanion chacun, à peu de chose près.
 
-**Le monde soutient donc environ cinq cases par habitant**, alors que la carte
-en offre huit. La modestie collective est exactement viable, il reste de la
-place pour s'étendre, et chaque expansion au-delà creuse. C'est la propriété
-qu'on veut, et c'est elle que le simulateur doit confirmer.
+Le monde soutient donc à peu près **un objet moyen par personne**. Si chacun
+reste là, tout tient. Si une minorité construit des Phares, la carte devient
+magnifique et le compte à rebours s'emballe.
 
-### Céder
+### Retirer un objet
 
-Abandonner une case rend **la moitié de sa ponction d'achat** à la Réserve et
-supprime son entretien. C'est le geste collectif du jeu — mais ce n'est pas un
-bouton moral : c'est renoncer, publiquement, à du statut visible.
+Le rendre efface son drain et restitue **la moitié de son prix**. C'est le geste
+collectif du jeu — et ce n'est pas un bouton moral : c'est renoncer,
+publiquement, à sa visibilité.
 
-### Ce qu'on ne fait pas en v1
+### Les objets eux-mêmes
 
-**Aucune conquête entre joueurs.** L'ennemi est l'effondrement, pas le voisin.
-La pression foncière entre territoires est une piste de v3, pas un préalable.
-
-### Le cosmétique, réduit à sa place
-
-Couleur de territoire, motif de remplissage, emblème procédural, titre affiché.
-Achetables, purement décoratifs, ponction faible et fixe. C'est un accessoire de
-la carte, pas un système parallèle.
+Aucune illustration. Formes géométriques procédurales : hauteur, largeur, halo,
+motif de remplissage, couleur, emblème généré à partir d'une graine. Quelques
+primitives suffisent à des milliers de parcelles uniques et cohérentes.
 
 ---
 
-## 7. Contribuer
+## 8. Donner
 
 Verser des éclats à la Réserve, à tout moment, au taux **1 éclat → 2 points**.
 
-Le taux est volontairement favorable : un effort coordonné doit pouvoir sauver
-un monde en danger. À `N = 100`, si chacun verse son revenu du jour, la Réserve
-gagne `2000`, soit cinq jours de budget écologique.
+Volontairement favorable : un effort coordonné doit pouvoir sauver un monde en
+danger. À `N = 100`, si chacun verse son revenu du jour, la Réserve gagne
+`2 000`.
 
-Contribuer ne procure **aucune distinction visuelle immédiate**. Cela n'alimente
-que le compteur permanent `rendu`. C'est le prestige lent, opposé au prestige
-éclatant du territoire.
-
----
-
-## 8. Transparence
-
-### Le flux en direct
-
-Tout mouvement de la Réserve est publié immédiatement, **avec l'identité de son
-auteur** :
-
-```
-14:02  Marc a pris la case F-17        −63 Réserve     Fissure avancée de 2 h 10
-14:09  Inès a versé 40 éclats          +80 Réserve     Fissure repoussée de 41 min
-```
-
-Chaque ligne indique l'effet sur le compte à rebours. C'est ce qui rend la
-conséquence collective d'un geste individuel immédiatement lisible.
-
-Le système énonce des faits. Il n'y a **aucun bouton de réaction, aucun vote
-dirigé contre une personne, aucun qualificatif** (invariant n°2).
-
-### Le Journal des 24 heures
-
-Un récapitulatif glissant, jamais figé : cases prises et abandonnées, éclats
-versés, ponction totale, variation nette de la Réserve, plus gros contributeur,
-plus grosse ponction.
-
-### Le tableau des consommations
-
-Pour chaque joueur : cases possédées, entretien quotidien, et **part du budget
-écologique mondial** qu'il consomme. Factuel, trié, public.
+Donner ne procure **aucune visibilité**. Cela n'alimente que le compteur `rendu`.
+C'est le prestige lent, exactement opposé au prestige éclatant de la parcelle.
 
 ---
 
-## 9. Fissures, Effondrement, Renaissance
+## 9. Le vote quotidien
 
-**Fissure** — déclenchée à l'instant exact où la Réserve atteint `0`.
+**Le seul élément horodaté du jeu.** Une question par jour, trois options,
+majorité simple, clôture à **21:00** (`Europe/Paris`), application immédiate à
+tous. Quorum minimal ; en dessous, le statu quo l'emporte.
 
-- La Réserve est relevée à `20 × N`
-- La capacité `K` est réduite de `25 %`, définitivement pour ce monde
-- L'événement est affiché en grand et horodaté à la seconde
+**Contrainte de conception, non négociable** : une option de vote est toujours
+**un multiplicateur sur l'un des quatre nombres, assorti d'une durée**. Jamais
+un système nouveau. C'est ce qui empêche le vote de devenir un moteur de règles
+tentaculaire.
 
-Le monde devient structurellement plus fragile après chaque Fissure.
+Exemples de questions :
 
-**Effondrement** — à la troisième Fissure.
+- *Travaux* — `+5 %` de production, définitif, contre `20 %` de la Réserve
+  actuelle
+- *Rationnement* — `−50 %` de revenu et `−30 %` de drain pendant 24 h
+- *Fête* — `+100 %` de revenu et `+50 %` de drain pendant 24 h
+- *Frontières* — inscriptions fermées pendant 3 jours
+- *Taxe de présence* — drain doublé au-delà d'un seuil de présence, 48 h
 
-- Toutes les bourses et tous les territoires sont détruits
-- Les compteurs permanents et les titres sont conservés
-- Le monde est archivé dans la **Galerie des mondes morts** : durée de vie,
-  courbe de la Réserve, carte finale, cause du décès, plus grands contributeurs,
-  plus grands consommateurs
-- Un nouveau monde naît immédiatement au Jour 1, carte vierge
+Les options désignent toujours des **catégories chiffrées**, jamais des joueurs.
+
+Le vote est public et nominatif comme le reste, et l'historique de vote figure
+sur le profil.
+
+---
+
+## 10. Effondrement et renaissance
+
+**Effondrement** — à l'instant exact où la Réserve atteint `0`. Pas de palier,
+pas d'avertissement autre que le compte à rebours qui était affiché depuis le
+début.
+
+- toutes les bourses, parcelles et objets sont détruits
+- les compteurs permanents et les titres sont conservés
+- le monde est archivé dans la **Galerie des mondes morts** : durée de vie,
+  courbe de la Réserve, **carte finale**, plus grands contributeurs, plus grands
+  consommateurs, décisions votées
+- un nouveau monde naît immédiatement au Jour 1, carte vierge
 
 **Le record** — l'âge du monde le plus vieux jamais atteint, affiché en
 permanence. C'est le score collectif, et c'est ce qui fait du jeu un défi plutôt
@@ -285,146 +253,86 @@ qu'une leçon de morale.
 
 ---
 
-## 10. Jalons
-
-Aux jours `10`, `30` et `100` de la vie d'un monde :
-
-- tous les habitants reçoivent une marque permanente attestant qu'ils étaient là
-- la régénération `g` augmente de `+1` (jour 10) puis `+1` (jour 30) : un monde
-  vieux produit davantage, ce qui récompense la longévité pour tous
-- la carte s'agrandit légèrement
-
----
-
 ## 11. Le Bunker *(v2)*
 
-L'objet central du jeu.
+**Coût** `500 éclats` — à peu près tout ce qu'on peut gagner dans la vie d'un
+monde ; l'acheter suppose de n'avoir presque rien acheté d'autre.
+**Drain immédiat** `2 500`, d'un coup : le compte à rebours bondit à la seconde.
+**Effet** — ta parcelle et tes objets traversent l'effondrement. Au Jour 1 du
+monde suivant, la carte vierge porte déjà une tache qui ne t'appartient pas.
+**Contrepartie** — compteurs remis à zéro, marque **Déserteur** définitive.
+**Riposte** — le vote peut surtaxer la catégorie « détenteurs de Bunker ».
 
-**Coût** : `500 éclats` — à peu près tout ce qu'un joueur peut gagner pendant la
-vie entière d'un monde. L'acheter suppose de n'avoir presque rien acquis
-d'autre.
-
-**Ponction** : `2500`, prélevés d'un coup. Se sauver soi-même se paie
-massivement sur les autres, et le compte à rebours bondit à la seconde.
-
-**Effet** : **ton territoire traverse l'effondrement.** Au Jour 1 du monde
-suivant, la carte vierge porte déjà une tache qui ne t'appartient pas.
-
-**Contrepartie** : compteurs permanents remis à zéro, et marque **Déserteur**,
-définitive, sur tous les mondes à venir.
-
-**Riposte** : le vote peut cibler la catégorie « détenteurs de Bunker » —
-surtaxe d'entretien, confiscation partielle, exclusion du prochain monde.
-
-Le Bunker est la formulation la plus courte du thème : deux choses traversent
-les mondes, ton bien ou ton honneur, et il faut choisir.
+Deux choses traversent les mondes, ton bien ou ton honneur. Il faut choisir.
 
 ---
 
-## 12. Le vote *(v2)*
-
-**Le seul élément horodaté du jeu.** Déclenché à l'ouverture d'une Fissure, et
-uniquement là : le scrutin est réservé aux moments de crise, c'est ce qui lui
-donne son poids.
-
-- ouverture immédiate à la Fissure, **clôture à `21:00`** le jour suivant
-- trois options proposées par le système, adaptées à l'état du monde
-- majorité simple, quorum minimal, statu quo en dessous du quorum
-- application immédiate, à tous
-- exemples : plafonner le territoire par habitant pendant une semaine ;
-  surtaxer l'entretien au-delà d'un seuil de cases ; suspendre les
-  acquisitions pendant vingt-quatre heures ; confisquer une part des Bunkers
-
-Les options désignent toujours des **catégories chiffrées**, jamais des joueurs
-(invariant n°3).
-
----
-
-## 13. Paramètres initiaux — récapitulatif
+## 12. Paramètres — récapitulatif
 
 | Symbole | Valeur | Description |
 |---------|--------|-------------|
-| `g` | 10 | régénération / joueur actif / jour |
-| `c` | 6 | consommation / joueur actif / jour |
-| `K` | 100 | capacité Réserve / joueur actif |
-| — | 50 × N | Réserve à la naissance d'un monde |
-| — | 20 × N | Réserve après une Fissure |
-| — | −25 % | perte de capacité par Fissure |
-| — | 3 | Fissures avant Effondrement |
-| revenu | 10 / jour | continu |
-| taille de carte | 8 × N | cases |
-| prix d'une case | `3 n` | éclats |
-| ponction d'achat | `2 n^1.5` | Réserve, immédiate |
-| entretien | `0,5 n^1.3` | Réserve / jour, continu |
-| remboursement d'abandon | 50 % | de la ponction d'achat |
-| taux de don | 1 → 2 | éclat vers Réserve |
+| production | `10 × N` | par jour |
+| charge | `5 × N^1.1` | par jour |
+| capacité | `150 × N` | Réserve maximale |
+| naissance | `75 × N` | Réserve initiale |
+| revenu | `10 / jour` | continu |
+| don | `1 → 2` | éclat vers Réserve |
+| retrait d'objet | `50 %` | du prix restitué |
 | maturation | 7 jours | avant revenu et comptage dans `N` |
 | inactivité | 7 jours | avant sortie de `N` |
-| clôture du vote | 21:00 | Europe/Paris |
+| clôture du vote | `21:00` | Europe/Paris |
 
 ---
 
-## 14. Garde-fous
+## 13. Garde-fous
 
-**Définition de `N`.** Seuls les joueurs **actifs** comptent : connectés au
-moins une fois dans les 7 derniers jours, compte âgé de plus de 7 jours. Un
-compte inactif ne contribue ni à `g` ni à `c`. Sans cette règle, créer des
-comptes dormants augmenterait mécaniquement le surplus du monde — un exploit
-trivial. *Un joueur qui sort du décompte conserve son territoire, mais son
-entretien reste prélevé.*
+**Définition de `N`.** Seuls les joueurs actifs comptent : connectés dans les
+7 derniers jours, compte âgé de plus de 7 jours. Un compte inactif ne compte ni
+en production ni en charge — sans quoi créer des comptes dormants enrichirait
+mécaniquement le monde. *Son drain d'objets, lui, continue de courir.*
 
-**Résistance au multi-compte.** Risque vital : dix comptes qui s'étendent, c'est
-un monde mort par semaine.
-
-- maturation obligatoire de 7 jours avant tout revenu
-- coût en temps croissant pour les créations répétées depuis une même origine
-- audit public des schémas suspects, publié plutôt que masqué
-- entrée sur invitation avec parrain visible *(v2)*
+**Résistance au multi-compte.** Risque vital. Maturation obligatoire de 7 jours
+avant tout revenu ; coût en temps croissant pour les créations répétées depuis
+une même origine ; audit public des schémas suspects, publié plutôt que masqué ;
+entrée sur invitation avec parrain visible *(v2)*.
 
 **Transparence sans mise au pilori.** L'identité est publique, le jugement ne
-l'est pas. Aucun bouton de réaction, aucun classement intitulé « les pires »,
-aucun qualificatif produit par le système. Les chiffres parlent, le produit se
-tait.
+l'est pas. Aucun bouton de réaction, aucun classement des « pires », aucun
+qualificatif produit par le système. Les chiffres et la carte parlent ; le
+produit se tait.
 
-**Jamais de ciblage nominatif.** Voir invariant n°3.
-
-**Modération.** Les pseudos sont du contenu public : politique écrite avant le
-lancement, renommage d'office possible, journal des décisions.
+**Modération.** Les pseudos sont publics : politique écrite avant le lancement,
+renommage d'office possible, journal des décisions.
 
 **Arrêt d'urgence.** Mécanisme documenté publiquement permettant de geler le
-monde en cas de bug économique majeur. Documenté = pas de soupçon d'arbitraire.
+monde en cas de bug économique. Documenté = pas de soupçon d'arbitraire.
 
 ---
 
-## 15. Direction artistique
+## 14. Direction artistique
 
-**Référence** : Mini Metro. Retenue pour une raison précise — c'est une
-esthétique de **diagramme**, et le jeu parle d'une carte, d'une jauge et de
-distributions. Le style et le sujet coïncident.
+**Référence** : Mini Metro — une esthétique de **diagramme**, pour un jeu qui
+parle d'une carte, d'une jauge et de distributions. Le style et le sujet
+coïncident.
 
-**Conséquence pratique** : aucune image bitmap dans le produit. Tout est SVG et
-CSS. Aucun asset à produire, aucune incohérence possible, et le générateur
-d'emblèmes partage les primitives de l'interface.
+Aucune image bitmap. Tout est SVG et CSS : aucun asset à produire, aucune
+incohérence possible, et le générateur de parcelles partage les primitives de
+l'interface.
 
 > L'IA sert à générer le **système** — palette, primitives, code du générateur —
-> pas des images. Des rendus bitmap seraient incohérents entre eux, lourds et
-> impossibles à garder homogènes sur des milliers de territoires.
+> pas des images. Des rendus bitmap seraient incohérents, lourds et impossibles
+> à garder homogènes sur des milliers de parcelles.
 
-### Principes
+**Principes** — primitives géométriques seulement (hexagone, barre, halo, trait)
+· aplats, aucun dégradé, aucune ombre, aucune texture · traits fins et
+constants, beaucoup de blanc · typographie géométrique, chiffres tabulaires
+partout · **la retenue partout, le drame dans deux canaux : la couleur et le
+mouvement** — la jauge change de teinte en s'écoulant, le compte à rebours bondit
+à chaque achat, l'effondrement désature tout l'écran · rien ne bouge sans
+raison, la seule animation permanente est l'écoulement de la jauge, et elle est
+le sujet.
 
-- **Primitives géométriques uniquement** : hexagone (case), barre (Réserve),
-  ligne (frontière), trait fracturé (Fissure)
-- **Aplats, pas de dégradés, pas d'ombres, pas de textures**
-- **Traits fins et constants**, beaucoup de blanc
-- **Typographie géométrique**, chiffres tabulaires partout
-- **La retenue partout, le drame dans deux canaux seulement : la couleur et le
-  mouvement.** La jauge change de teinte en s'écoulant, le compte à rebours
-  bondit visiblement à chaque prise, une Fissure craquelle la mise en page,
-  l'effondrement désature tout l'écran.
-- **Rien ne bouge sans raison.** La seule animation permanente est l'écoulement
-  de la jauge — et elle est le sujet.
-
-### Palette de départ
+**Palette de départ**
 
 | Rôle | Clair | Sombre |
 |------|-------|--------|
@@ -435,96 +343,96 @@ d'emblèmes partage les primitives de l'interface.
 | Réserve critique | `#C4452F` | `#D95C43` |
 | Neutre / structure | `#4A6FA5` | `#6B8FC4` |
 
-Les couleurs de territoire sont générées dans un espace perceptuellement
-uniforme, à luminance fixe, pour que cent territoires restent distinguables sans
-qu'aucun ne domine visuellement.
+Les couleurs de parcelle sont générées à luminance fixe dans un espace
+perceptuellement uniforme, pour que mille parcelles restent distinguables sans
+qu'aucune ne domine par accident.
 
-**Format** : portrait, une colonne, pensé pour le pouce. La carte occupe le
-haut, la jauge et le compte à rebours sont fixes, le flux défile en dessous.
+**Format** — portrait, une colonne. La carte en haut, la jauge et le compte à
+rebours fixes, le flux en dessous.
 
 ---
 
-## 16. Le bulletin quotidien
+## 15. Transparence et contenu
 
-Généré automatiquement à `09:00`, publié tel quel sur les réseaux.
+**Le flux en direct** — tout mouvement est publié immédiatement, nominativement,
+avec son effet sur le compte à rebours :
 
-Contenu fixe : jour du monde, niveau de la Réserve et sa variation sur 24 h,
-compte à rebours courant, cases prises et abandonnées, ponction totale, plus
-gros contributeur, plus gros consommateur, et **la carte** — qui est le visuel
-principal, et qui raconte à elle seule l'état moral du monde.
+```
+14:02  Marc a posé un Phare        −28 / jour     Effondrement avancé de 9 h
+14:09  Inès a versé 40 éclats      +80            Effondrement repoussé de 41 min
+```
 
-Rendu par le **même générateur SVG que l'interface**, exporté en PNG. Cohérence
-garantie, zéro production graphique, une publication par jour pendant des mois.
+**Le Journal des 24 heures** — récapitulatif glissant : objets posés et retirés,
+éclats versés, drain total, variation nette, plus gros contributeur, plus gros
+consommateur.
 
-Gabarits d'événement : Fissure, Jalon, achat de Bunker, et surtout
+**Le bulletin quotidien**, publié à `09:00` — jour du monde, niveau de la
+Réserve, compte à rebours, décision votée la veille, et **la carte**, qui est le
+visuel principal et raconte à elle seule l'état moral du monde. Rendu par le
+même générateur SVG que l'interface, exporté en PNG : cohérence garantie, zéro
+production graphique, une publication par jour pendant des mois.
+
+Gabarits d'événement : vote décisif, achat de Bunker, et surtout
 **Effondrement** — le contenu majeur, récurrent, qui raconte la mort d'un monde
-avec sa carte finale et ses responsables.
+avec sa carte finale.
 
 ---
 
-## 17. Architecture
+## 16. Architecture
 
-- **Réserve continue.** Triplet `(valeur, instant, taux)`, réécrit uniquement
-  aux événements. Aucun traitement périodique, aucun sondage. Le client
-  extrapole localement entre deux événements.
-- **Une seule tâche planifiée** : la Fissure, à l'instant exact calculé,
-  reprogrammée à chaque événement qui modifie le taux.
-- **Idempotence de la Fissure.** Clé unique par occurrence : une Fissure
-  appliquée deux fois détruit la confiance définitivement.
-- **Event sourcing.** Toute l'économie est un journal immuable, l'état courant
-  une projection. On obtient gratuitement le rejeu d'un monde, l'audit d'une
-  contestation et l'intégralité des courbes.
-- **Concurrence sur les cases.** Deux acheteurs sur la même case : sérialisation
-  stricte, contrainte d'unicité en base, pas d'optimisme.
-- **Flux temps réel** vers les clients connectés, événements seulement.
+- **Réserve continue** en triplet `(valeur, instant, taux)`, réécrit uniquement
+  aux événements. Aucun traitement périodique, aucun sondage.
+- **Une seule tâche planifiée** : l'effondrement, à l'instant exact,
+  reprogrammée à chaque événement modifiant le taux.
+- **Idempotence de l'effondrement.** Clé unique par occurrence.
+- **Event sourcing.** Journal immuable, état courant en projection : rejeu d'un
+  monde, audit d'une contestation et toutes les courbes, gratuitement.
+- **Flux temps réel** vers les clients, événements seulement.
 - **Rendu du bulletin** côté serveur, SVG → PNG.
 - **Simulateur d'agents** — premier livrable, avant toute interface.
 
 ---
 
-## 18. Découpage
+## 17. Découpage
 
 **v0 — le simulateur.** Agents synthétiques, mille mondes simulés, distribution
 des durées de vie. Aucune interface. C'est ce qui décide des chiffres.
 
-**v1 — le monde qui tourne.** Carte, acquisition et abandon de cases, entretien
-continu, Réserve continue, compte à rebours, flux nominatif en direct, Journal
-des 24 heures, contribution, Fissures, Effondrement, renaissance, compteurs
-permanents, bulletin quotidien.
+**v1 — le monde qui tourne.** Carte et parcelles, boutique, drain continu,
+Réserve continue, compte à rebours, don, flux nominatif, Journal des 24 heures,
+vote quotidien, effondrement et renaissance, compteurs permanents, bulletin.
 
-**v2 — le drame.** Bunker, vote de crise, Jalons, Galerie des mondes morts,
-invitations, cosmétique.
+**v2 — le drame.** Bunker, Galerie des mondes morts, invitations, catalogue
+d'objets élargi.
 
-**v3 — l'échelle.** Pression foncière entre territoires, coalitions déclarées,
-cercles partageant une réserve commune.
+**v3 — l'échelle.** Cercles partageant une réserve, coalitions déclarées.
 
 ---
 
-## 19. Questions ouvertes, à trancher par le simulateur
+## 18. Questions ouvertes, à trancher par le simulateur
 
-1. **Les exposants sont-ils les bons ?** `n^1.5` à l'achat et `n^1.3` en
-   entretien décident à eux seuls de la vitesse de concentration du territoire.
-   C'est la question centrale.
-2. **Un monde vit-il 3 à 6 semaines** avec des frayeurs régulières ?
-3. **Faut-il une décote sur l'épargne ?** Sans elle, thésauriser est peut-être
-   dominant. Avec elle, le Bunker devient inatteignable.
+1. **L'exposant `1,1` de la charge de population** décide de la population
+   optimale, donc de tout le débat politique du jeu. C'est le paramètre le plus
+   sensible.
+2. **La courbe drain ÷ présence** est-elle assez punitive pour que l'ostentation
+   soit un vrai choix, et assez douce pour qu'on ose acheter ?
+3. **Un monde vit-il 3 à 6 semaines** avec des frayeurs régulières ?
 4. **La transparence nominative fait-elle converger vers la conformité ?** Si
-   plus personne n'ose s'étendre, le monde devient immortel et le jeu s'éteint.
-   C'est le risque symétrique de l'effondrement, et il faut le mesurer.
-5. **Huit cases par habitant est-elle la bonne taille de carte ?** Trop grande :
-   pas de rareté. Trop petite : blocage et frustration.
-6. **Le taux de don 1→2 est-il trop généreux ?**
-7. **Trois Fissures est-il le bon nombre ?**
-8. **Comment se comporte le modèle à `N` très petit** (5 à 20 joueurs), qui est
-   la situation réelle des premières semaines ?
+   plus personne n'ose acheter, le monde devient immortel et le jeu s'éteint par
+   le haut. Risque symétrique de l'effondrement, à mesurer.
+5. **Faut-il une décote sur l'épargne ?** Sans elle, thésauriser est peut-être
+   dominant ; avec elle, le Bunker devient inatteignable.
+6. **Le don à 1→2 est-il trop généreux ?**
+7. **Comment se comporte le modèle à `N` très petit** (5 à 20 joueurs), qui est
+   la réalité des premières semaines ?
 
 ### Agents à simuler
 
-`conquérant` (s'étend dès qu'il peut) · `épargnant` (vise le Bunker) ·
-`pilier` (verse tout, s'étend peu) · `suiveur` (s'étend si la jauge est haute,
-se retient si elle est basse) · `opportuniste` (s'étend juste avant
-l'effondrement prévisible) · `conformiste` (s'aligne sur la moyenne visible) ·
-`inactif` (se connecte un jour sur trois, mais son entretien court toujours)
+`ostentatoire` (achète le plus visible dès qu'il peut) · `épargnant` (vise le
+Bunker) · `pilier` (verse tout, n'achète rien) · `suiveur` (achète si la jauge
+est haute, se retient si elle est basse) · `opportuniste` (achète juste avant
+l'effondrement prévisible) · `conformiste` (s'aligne sur la présence moyenne
+visible) · `inactif` (se connecte un jour sur trois, mais son drain court)
 
 Le `suiveur` et le `conformiste` sont les plus proches du comportement humain
 réel sous transparence totale. Ce sont eux qui décideront de tout.
