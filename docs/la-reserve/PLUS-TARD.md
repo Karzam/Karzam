@@ -60,3 +60,8 @@ Notés pour mémoire, pour ne pas y revenir par accident.
   version. Étiquetait la tentation comme mauvaise, ce qui la rendait inopérante.
 - **Le vote de crise seul** — remplacé par le vote quotidien, qui est le
   rendez-vous du jeu.
+- **Le city builder collaboratif** — la carte devenait une ville, avec une
+  seconde stat (la Renommée) nourrissant la production. Séduisant sur le
+  pitch et sur le visuel, mais il diluait le dilemme individuel dans un
+  problème d'optimisation collective — un city builder collaboratif n'a pas
+  de traître — et rouvrait la porte aux stats multiples.

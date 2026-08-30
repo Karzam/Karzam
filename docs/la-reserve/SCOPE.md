@@ -27,12 +27,13 @@ la monétisation, l'application mobile native.
 
 Décisions arrêtées. Elles ne se rediscutent plus avant la mise en ligne de la v1.
 
-- **Deux stats** : Réserve et Renommée. Jamais trois.
-- **Trois verbes** : bâtir, donner, voter. Jamais quatre.
-- **Six bâtiments** au catalogue. Pas sept.
+- **Une seule stat** : la Réserve. Pas de seconde jauge.
+- **Quatre nombres** : bourse, Réserve, taux, compte à rebours.
+- **Trois verbes** : acheter, donner, voter. Jamais quatre.
+- **Quatre objets** au catalogue. Pas cinq.
 - **Une parcelle par joueur**, définitive, non échangeable.
-- **Les individus bâtissent, le collectif légifère.** Le vote ne choisit pas de
-  bâtiment.
+- **Les individus achètent, le collectif légifère.** Le vote ne choisit pas
+  d'objet.
 - **Un seuil, un événement** : la Réserve à zéro, l'effondrement. Pas de palier
   intermédiaire.
 - **Le score d'une ville est son éclat cumulé**, pas sa durée.
@@ -53,6 +54,7 @@ Explicitement exclu. Ce n'est pas « plus tard si on a le temps », c'est non.
 | Messagerie, chat, commentaires | Coût de modération sans rapport avec le bénéfice. |
 | Coalitions, guildes, cercles | Problème de riche. |
 | Bâtiments illustrés, personnalisation fine | Production graphique infinie. |
+| Ville, seconde stat, gestion de ressources | Écarté : la ville dilue le dilemme en problème d'optimisation collective, et les stats multiples sont l'usine à gaz. |
 | Comptes sociaux, OAuth, profils riches | Un pseudo et un cookie suffisent. |
 | Notifications push, application mobile | Le bulletin quotidien joue ce rôle. |
 | Classements de joueurs | Contraire à l'invariant n°2. |
@@ -95,14 +97,14 @@ journal, et qu'un effondrement rejoué deux fois ne s'applique qu'une fois.
 
 ### Lot 2 — La ville jouable · 4 à 5 soirées
 
-Inscription, attribution de parcelle, catalogue, construction et démolition,
-don, plan de la ville en SVG, les deux jauges, le compte à rebours.
+Inscription, attribution de parcelle, boutique, achat et retrait d'objets, don,
+carte en SVG, la jauge, le compte à rebours.
 
 **Livre** : le jeu est jouable de bout en bout par un navigateur.
-**Fini quand** : deux navigateurs sur deux machines voient le même plan évoluer
+**Fini quand** : deux navigateurs sur deux machines voient la même carte évoluer
 en direct.
-**Risque** : le rendu du plan à mille parcelles sur mobile. Prévoir les niveaux
-de détail dès le départ.
+**Risque** : le rendu de la carte à mille parcelles sur mobile. Prévoir les
+niveaux de détail dès le départ.
 
 ### Lot 3 — Le vote quotidien · 2 soirées
 
